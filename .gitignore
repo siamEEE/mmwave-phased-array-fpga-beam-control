@@ -1,0 +1,12 @@
+build/
+results/figures/
+__pycache__/
+*.pyc
+*.vcd
+*.asv
+octave-workspace
+hw_log*.txt
+!results/hardware/hw_log*.txt
+# Gowin project output
+impl/
+*.gprj.user

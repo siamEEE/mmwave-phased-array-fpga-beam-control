@@ -1,0 +1,44 @@
+=== Finite-resolution beam control, 4x4 array, d = 5.35 mm, f0 = 26.543 GHz ===
+d/lambda = 0.4737   kd = 170.52 deg   taper efficiency = 0.9496 (0.225 dB)
+column taper = [0.722 1.000 1.000 0.722 ]
+
+Broadside   uniform : HPBW 27.77  PSLL -11.30 dB at 50.6  first null 31.9
+            taper   : HPBW 29.96  PSLL -15.61 dB at 53.4  first null 36.4
+            diagonal: HPBW 30.43  PSLL -29.47 dB at 58.2
+HPBW undefined from 50 deg (uniform), 48 deg (taper); MSR at 60 deg -3.14 / -2.68 dB
+
+30 deg, 4 bit: required [-0.00 -85.26 -170.52 -255.79 ] -> quantised [-0.0 -90.0 -180.0 -247.5 ] deg
+  errors [+0.00 -4.74 -9.48 +8.29 ]  delta = +2.01  theta_hat = 29.22  error (fit) -0.78  (AF peak) -0.78
+  increment rounded once: step -90.0 -90.0 -90.0  deg -> error +1.86 +1.86 +1.86  deg (3,4,5 bit)
+
+TABLE II               3 bit    4 bit    5 bit    6 bit
+mean |e| (deg)          1.47     0.76     0.41     0.21
+max  |e| (deg)          3.78     2.46     1.20     0.56
+  at (deg)                60       65       65       60
+worse than B-1             -       12       13       15
+  (%)                      -       18       20       23
+same codes as B-1          -       12       11        9
+worst peak loss (dB)   0.202    0.050    0.013    0.003
+
+3-bit plateau edges (col 2): 7.6, 23.3, 41.3 deg
+3-bit |e|: largest change between neighbours 2.22 deg; mean 0-44 1.20, 45-65 2.03
+|e| / (HPBW/2^B), max over 0-49 deg: 0.708 0.725 0.711 0.674 
+pooled RMS phase error: 12.83 6.50 3.21 1.70  deg (sigma 12.99 6.50 3.25 1.62 ), ratio 0.988 1.001 0.989 1.048 , per-command max ratio 1.34 1.39 1.38 1.35 
+
+ERROR POWER (taper)    3 bit    4 bit    5 bit    6 bit
+16-elem pedestal      -24.71   -30.73   -36.75   -42.77 dB
+Eq. (6)               -19.62   -25.64   -31.66   -37.68 dB
+computed mean         -19.73   -25.62   -31.73   -37.32 dB
+largest error lobe    -14.36   -20.18   -26.25   -32.33 dB
+Eq.(6) - pedestal 5.09 dB; |computed - Eq.(6)| max 0.36 dB; worst lobe above pedestal 10.35-10.55 dB
+
+TAPER ADVANTAGE (continuous 4.31 dB)
+mean                    2.93     3.71     3.85     4.06 dB
+retained                  68       86       89       94 %
+worst                   2.06     2.92     1.62     3.89 dB
+  at (deg)                42       35       18       22
+mean - worst            0.87     0.79     2.23     0.17 dB
+tapered PSLL at 30 deg: -15.61 -13.60 -13.90 -15.61  dB;  at 45 deg: -9.94 -12.43 -13.90 -14.73  dB
+18 deg 5 bit: errors [+0.00 -3.56 +4.14 +0.58 ] deg, PSLL taper -13.90 / uniform -12.29 dB
+
+Averaging: N(N^2-1)/12 = 5 (N=4), 2728 (N=32); sqrt ratio 23.4

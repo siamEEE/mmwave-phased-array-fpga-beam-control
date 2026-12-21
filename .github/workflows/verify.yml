@@ -1,0 +1,56 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rtl:
+    name: RTL simulation (Icarus Verilog)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Core, wrapper and UART harnesses (2904 vectors each way)
+        run: make sim
+      - name: UART harness at the real 115200-baud divider
+        run: |
+          iverilog -g2012 -P tb_uart_top.DIV=234 -P tb_uart_top.NV=10 -o build/sim_uart_234 \
+            sim/tb_uart_top.v rtl/uart_top.v rtl/uart_rx.v rtl/uart_tx.v rtl/beam_ctrl.v
+          cd build && vvp -n sim_uart_234 | tee r.txt && grep -q "0 mismatches -> PASS" r.txt
+      - name: Negative test (a corrupted vector must fail)
+        run: make negtest
+
+  vectors-and-host:
+    name: Golden vectors (Python) and host script
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r python/requirements.txt
+      - name: Python generator reproduces vectors/ byte for byte
+        run: |
+          python python/gen_golden.py /tmp/v
+          diff -r /tmp/v vectors && echo "vectors identical"
+      - name: hw_verify.py against a software FPGA
+        run: python host/mock_fpga_test.py
+
+  analysis:
+    name: Paper numbers (GNU Octave)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GNU Octave
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends octave
+      - name: Check 110 published values
+        run: make check
+      - name: MATLAB vector export reproduces vectors/
+        run: |
+          cd matlab && octave --no-gui --quiet --eval "export_golden_vectors('/tmp/vm')"
+          diff -r /tmp/vm ../vectors && echo "vectors identical"
+      - name: Accumulator-width study
+        run: cd matlab && octave --no-gui --quiet --eval "acc_width_study"

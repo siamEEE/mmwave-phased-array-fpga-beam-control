@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "mmwave-phased-array-fpga-beam-control"
+repository-code: "https://github.com/siamEEE/mmwave-phased-array-fpga-beam-control"
+license: MIT
+authors:
+  - given-names: Juhaer
+    family-names: Mahtab
+    affiliation: "American International University-Bangladesh"
+  - given-names: Muntasir
+    family-names: Rahman
+    affiliation: "American International University-Bangladesh"
+  - given-names: Tamim
+    family-names: Hossain
+    affiliation: "American International University-Bangladesh"
+preferred-citation:
+  type: conference-paper
+  title: "Finite-Resolution Beam Control for a 4x4 Millimeter-Wave Phased Array: Small-Aperture Quantization Effects and FPGA Implementation"
+  authors:
+    - given-names: Juhaer
+      family-names: Mahtab
+    - given-names: Muntasir
+      family-names: Rahman
+    - given-names: Tamim
+      family-names: Hossain
+  collection-title: "2027 5th International Conference on Robotics, Electrical and Signal Processing Techniques (ICREST)"
+  conference:
+    name: "ICREST 2027"
+    city: Dhaka
+    country: BD
+  year: 2027
