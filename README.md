@@ -71,34 +71,7 @@ Three findings stand out:
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-    subgraph A["Analysis (MATLAB / Octave)"]
-        P[pa_params.m<br/>d = 5.35 mm, f0 = 26.543 GHz] --> M[paa_analysis.m<br/>array factor, 66 commands, B = 3..6]
-        M --> C[check_paper_numbers.m<br/>110 items vs. the paper]
-        P --> G[export_golden_vectors.m<br/>bit-exact integer model]
-    end
-    G -->|golden_B3..B6.hex<br/>726 vectors each| T1
-    G --> T2
-    G --> HV
-    subgraph H["Hardware (Verilog)"]
-        CORE[beam_ctrl.v<br/>16-bit accumulator<br/>round-half-up to B bits]
-        T1[tb_beam_ctrl.v<br/>Icarus] --> CORE
-        T2[tb_uart_top.v<br/>Icarus] --> U[uart_top.v<br/>4 controllers + UART] --> CORE
-    end
-    HV[host/hw_verify.py] -->|115200 baud| BOARD[Tang Nano 9K<br/>GW1NR-9, 27 MHz]
-    BOARD -->|16-byte readback| HV
-```
-
-```mermaid
-flowchart LR
-    I["inc_x (signed 16-bit turns)<br/>= round(2^16 · d/λ · sin θ0)"] --> ACC["acc = −(m · inc_x + n · inc_y)<br/>mod 2^16  (free 2π wrap)"]
-    ACC --> R["+ 2^(15−B)<br/>(half an output step)"]
-    R --> TOP["keep top B bits<br/>= phase code"]
-    POS["row / column index"] --> AMP["2-bit amplitude class<br/>0 centre · 1 edge · 2 corner"]
-    TOP --> REG["output registers<br/>16 × B phase + 16 × 2 amp"]
-    AMP --> REG
-```
+![Phased-array model, verification workflow and fixed-point phase datapath](docs/images/beam-control-architecture.svg)
 
 ## Quick start
 
